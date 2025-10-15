@@ -1,13 +1,11 @@
-@extends('layouts.app')
-
-@section('title', 'Accueil')
-
-@section('content')
-    <h1>Cinehub</h1>
-@endsection
-
-@push('scripts')
-    <script>
-        console.log('Script spécifique à la page d\'accueil');
-    </script>
-@endpush
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <title>cinehub</title>
+</head>
+<body>
+<x-header></x-header>
+<x-navigation></x-navigation>
+<x-footer></x-footer>
+</body>
+</html>
