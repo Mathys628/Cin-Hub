@@ -5,7 +5,7 @@ services:
         build:
             context: .
             dockerfile: Dockerfile
-        container_name: laravel-app
+        container_name: cinehub-app
         restart: unless-stopped
         working_dir: /var/www
         volumes:
@@ -15,7 +15,7 @@ services:
 
     nginx:
         image: nginx:alpine
-        container_name: laravel-nginx
+        container_name: cinehub-nginx
         restart: unless-stopped
         ports:
             - "8000:80"
@@ -27,7 +27,7 @@ services:
 
     db:
         image: postgres:15-alpine
-        container_name: laravel-db
+        container_name: cinehub-db
         restart: unless-stopped
         environment:
             POSTGRES_DB: laravel
