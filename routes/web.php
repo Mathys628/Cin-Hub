@@ -7,4 +7,4 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/films', [FilmController::class,'index'])->name('taches.index');
+Route::get('/films', [FilmController::class,'index'])->name('film.index');
