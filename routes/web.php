@@ -8,11 +8,11 @@ Route::get('/', function () {
 
 
 
-Route::get('/contact', function () {
-    return view('contact');
-});
+Route::view('/contact', 'contact');
 
-Route::get('/pres', function () {
-    return view('presentation');
-});
+Route::view('/presentation', 'presentation');
+
+//Route::get('/pres', function () {
+ //   return view('presentation');
+//});
 
