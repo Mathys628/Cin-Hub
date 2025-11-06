@@ -14,6 +14,7 @@
     <form action="{{ route('film.index') }}" method="GET" class="mb-6">
         <input type="text" name="search" value="{{ $search }}" placeholder="Rechercher un film..." class="border px-3 py-2 rounded">
         <button type="submit" class="px-4 py-2 border rounded bg-gray-200 hover:bg-gray-300">Rechercher</button>
+
     </form>
 
     <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6 border-b pb-3">Liste des films</h1>
