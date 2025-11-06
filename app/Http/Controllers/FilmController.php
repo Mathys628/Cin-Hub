@@ -9,28 +9,18 @@ use App\Models\Film;
 class FilmController extends Controller{
 
     public function index(Request $request){
-        $films = Film::query();
+        $search = $request->query('search', '');
 
-        $search = request()->input('search', null);
-        $searchCookie = request()->cookie('search', null);
-
-
-        if (!isset($search) && !isset($searchCookie)) {
-            $search = '';
-        } else {
-            if (!isset($search)) {
-                $search = $searchCookie;
-            }
-        }
-
-        Cookie::queue('search', $search, 10);
-
+        $query = Film::query();
         if (!empty($search)) {
-            $films = $films->where('titre', 'like', "%{$search}%");
+            $query->where('titre', 'like', "%{$search}%");
         }
 
-        $films = $films->get();
+        $films = $query->orderBy('titre')->get();
 
-        return view('films.index', ['films' => $films, 'search' => $search]);
+        return view('films.index', [
+            'films' => $films,
+            'search' => $search
+        ]);
     }
 }
