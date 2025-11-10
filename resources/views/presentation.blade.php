@@ -1,13 +1,5 @@
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-    <title>À propos - CineHub</title>
-    @vite('resources/css/app.css')
-</head>
-<body class="flex flex-col min-h-screen bg-gray-100 text-gray-900">
+<x-layouts.app>
 
-<x-header></x-header>
-<x-navigation></x-navigation>
 
 <main class="flex-grow container mx-auto px-6 py-12">
     <section class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-lg">
@@ -29,7 +21,5 @@
     </section>
 </main>
 
-<x-footer></x-footer>
+</x-layouts.app>
 
-</body>
-</html>
