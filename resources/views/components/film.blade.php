@@ -1,15 +1,29 @@
-<div>
-    <h2>{{ $film->titre ?? 'Titre inconnu' }}</h2>
-    @if($film->date_sortie)
-        <p>Date de sortie : {{ \Carbon\Carbon::parse($film->date_sortie)->format('Y') }}</p>
-    @endif
-    @if($film->duree)
-        <p>Durée : {{ $film->duree }} minutes</p>
-    @endif
-    @if($film->note)
-        <p>Note moyenne : {{ $film->note }}/5</p>
-    @endif
-    @if($film->synopsis)
-        <p>Synopsis : {{ \Illuminate\Support\Str::limit($film->synopsis, 100) }}</p>
-    @endif
+<div class="max-w-md mx-auto bg-gray-800 text-white rounded-xl shadow-md overflow-hidden my-4 hover:shadow-lg transition-shadow duration-300">
+    <div class="p-6">
+        <h2 class="text-2xl font-bold mb-2">{{ $film->titre ?? 'Titre inconnu' }}</h2>
+
+        @if($film->date_sortie)
+            <p class="text-gray-400 mb-1">
+                Date de sortie : <span class="text-white">{{ \Carbon\Carbon::parse($film->date_sortie)->format('Y') }}</span>
+            </p>
+        @endif
+
+        @if($film->duree)
+            <p class="text-gray-400 mb-1">
+                Durée : <span class="text-white">{{ $film->duree }} minutes</span>
+            </p>
+        @endif
+
+        @if($film->note)
+            <p class="text-gray-400 mb-1">
+                Note moyenne : <span class="text-white">{{ $film->note }}/5</span>
+            </p>
+        @endif
+
+        @if($film->synopsis)
+            <p class="text-gray-400 mt-2">
+                Synopsis : <span class="text-white">{{ \Illuminate\Support\Str::limit($film->synopsis, 100) }}</span>
+            </p>
+        @endif
+    </div>
 </div>
