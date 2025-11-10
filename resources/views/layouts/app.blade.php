@@ -9,14 +9,8 @@
 <body>
 
 
-<x-header>
-
 </x-header>
-<x-navigation>
-
 </x-navigation>
-<x-footer>
-
 </x-footer>
 
 <script src="{{ asset('js/app.js') }}"></script>
