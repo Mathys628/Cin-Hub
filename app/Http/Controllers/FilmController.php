@@ -11,29 +11,30 @@ class FilmController extends Controller{
     public function index(Request $request){
         $query = Film::query();
 
-        //On lit la valeur dans l'URL ou dans le cookie
-        $search = $request->input('search', null);
-        $searchCookie = $request->cookie('search', null);
+        $type = $request->input('type', null);
+        $typeCookie = $request->cookie('type', null);
 
-        //Si aucune recherche dans l’URL, on utilise celle du cookie
-        if (empty($search) && !empty($searchCookie)) {
-            $search = $searchCookie;
+        // Déterminer le type à utiliser
+        if (!isset($type) && !isset($typeCookie)) {
+            $type = 'All';
+        } elseif (!isset($type)) {
+            $type = $typeCookie;
         }
 
-        //On enregistre la recherche actuelle dans un cookie
-        Cookie::queue('search', $search ?? '', 10);
+        Cookie::queue('type', $type, 10);
 
-        //On applique le filtre
-        if (!empty($search)) {
-            $query->where('titre', 'like', "%{$search}%");
+        if ($type == 'court-métrage') {
+            $query->where('duree', '<', 90);
+        } elseif ($type == 'long-métrage') {
+            $query->where('duree', '>=', 90);
         }
 
-        //On récupère les films triés
+        // Récupérer les films triés par titre
         $films = $query->orderBy('titre')->get();
 
         return view('films.index', [
             'films' => $films,
-            'search' => $search
+            'type' => $type
         ]);
     }
 

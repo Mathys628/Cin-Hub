@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste des films</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style> body { font-family: 'Inter', sans-serif; } </style>
-</head>
-<body class="bg-gray-100 p-4 sm:p-8">
-<div class="max-w-7xl mx-auto">
+<x-header></x-header>
+<x-navigation></x-navigation>
+<body>
+<div>
 
-    <!-- Formulaire de recherche -->
-    <form action="{{ route('film.index') }}" method="GET" class="mb-6">
-        <input type="text" name="search" value="{{ $search }}" placeholder="Rechercher un film..." class="border px-3 py-2 rounded">
-        <button type="submit" class="px-4 py-2 border rounded bg-gray-200 hover:bg-gray-300">Rechercher</button>
-
+    <form action="{{ route('film.index') }}" method="GET">
+        <label for="type">Filtrer par type :</label>
+        <select name="type" id="type">
+            <option value="All" @if($type == 'All') selected @endif>Tous</option>
+            <option value="long-métrage" @if($type == 'long-métrage') selected @endif>Long-métrage</option>
+            <option value="court-métrage" @if($type == 'court-métrage') selected @endif>Court-métrage</option>
+        </select>
+        <button type="submit">
+            Filtrer
+        </button>
     </form>
 
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6 border-b pb-3">Liste des films</h1>
+    <h1>Liste des films</h1>
 
     @if($films->isNotEmpty())
         <ul>
@@ -32,4 +32,5 @@
 
 </div>
 </body>
+<x-footer></x-footer>
 </html>
