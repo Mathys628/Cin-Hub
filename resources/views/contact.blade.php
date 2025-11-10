@@ -1,40 +1,52 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-    <title>cinehub</title>
+    <title>Contact - CineHub</title>
     @vite('resources/css/app.css')
 </head>
+<body class="flex flex-col min-h-screen bg-gray-100 text-gray-900">
 
-<body style="font-family: 'Inter', Arial, Helvetica, sans-serif; background-color: #111827; color: #e5e7eb; margin: 0; padding: 0;">
+<x-header></x-header>
+<x-navigation></x-navigation>
 
-    <x-header></x-header>
-    <x-navigation></x-navigation>
+<main class="flex-grow container mx-auto px-6 py-12">
+    <section class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+        <h1 class="text-3xl font-bold text-indigo-600 mb-6 text-center">Nous contacter</h1>
 
-    <h1 style="text-align: center; color: #6366f1; margin-top: 50px; font-size: 2rem; letter-spacing: 1px;">
-        Nous contacter
-    </h1>
+        <form action="/submit_contact" method="POST" class="space-y-4">
+            {{-- Nom --}}
+            <div>
+                <label for="name" class="block text-gray-700 font-semibold mb-1">Nom :</label>
+                <input type="text" id="name" name="name" required
+                       class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+            </div>
 
-    <form action="/submit_contact" method="POST"
-          style="max-width: 500px; background: #1f2937; margin: 40px auto; padding: 40px; border-radius: 12px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);">
+            {{-- Email --}}
+            <div>
+                <label for="email" class="block text-gray-700 font-semibold mb-1">Email :</label>
+                <input type="email" id="email" name="email" required
+                       class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+            </div>
 
-        <label for="name" style="display: block; font-weight: 600; margin-bottom: 8px; color: #e5e7eb;">Nom :</label>
-        <input type="text" id="name" name="name" required
-               style="width: 100%; padding: 12px; margin-bottom: 25px; border: 1px solid #374151; border-radius: 6px; font-size: 15px; background-color: #111827; color: #f3f4f6;">
+            {{-- Message --}}
+            <div>
+                <label for="message" class="block text-gray-700 font-semibold mb-1">Message :</label>
+                <textarea id="message" name="message" rows="5" required
+                          class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+            </div>
 
-        <label for="email" style="display: block; font-weight: 600; margin-bottom: 8px; color: #e5e7eb;">Email :</label>
-        <input type="email" id="email" name="email" required
-               style="width: 100%; padding: 12px; margin-bottom: 25px; border: 1px solid #374151; border-radius: 6px; font-size: 15px; background-color: #111827; color: #f3f4f6;">
+            {{-- Bouton --}}
+            <div class="text-center">
+                <button type="submit"
+                        class="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-lg shadow hover:bg-indigo-500 transition-colors">
+                    Envoyer
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
 
-        <label for="message" style="display: block; font-weight: 600; margin-bottom: 8px; color: #e5e7eb;">Message :</label>
-        <textarea id="message" name="message" rows="4" required
-                  style="width: 100%; padding: 12px; margin-bottom: 25px; border: 1px solid #374151; border-radius: 6px; font-size: 15px; background-color: #111827; color: #f3f4f6;"></textarea>
+<x-footer></x-footer>
 
-        <button type="submit"
-                style="display: block; width: 100%; background-color: #6366f1; color: white; border: none; padding: 14px 20px; font-size: 16px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background-color 0.3s ease;">
-            Envoyer
-        </button>
-    </form>
-
-    <x-footer></x-footer>
 </body>
 </html>
