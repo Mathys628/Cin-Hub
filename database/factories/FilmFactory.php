@@ -20,8 +20,8 @@ class FilmFactory extends Factory
             'titre' => $this->faker->sentence(),
             'date_sortie' => $this->faker->date(),
             'synopsis' => $this->faker->paragraph(),
-            'duree' => $this->faker->numberBetween(),
-            'note' => $this->faker->randomFloat( 0, 5),
+            'duree' => $this->faker->numberBetween(40,180),
+            'note' => $this->faker->randomFloat( 1, 0,5)
         ];
     }
 }
