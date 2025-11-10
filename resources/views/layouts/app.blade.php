@@ -3,23 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'CineHub')</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <title>@yield('title', 'Mon Application')</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body class="flex flex-col min-h-screen bg-gray-900 text-gray-100">
+<body>
 
-{{-- Header --}}
-<x-header />
 
-{{-- Navigation --}}
-<x-navigation />
+</x-header>
+</x-navigation>
+</x-footer>
 
-{{-- Contenu principal --}}
-<main class="flex-grow">
-    @yield('content')
-</main>
-
-{{-- Footer sticky en bas --}}
-<x-footer />
+<script src="{{ asset('js/app.js') }}"></script>
+@stack('scripts')
 </body>
 </html>
+
