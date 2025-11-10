@@ -17,4 +17,4 @@ Route::get('/presentation', function () {
 
 
 
-Route::get('/films', [FilmController::class,'index'])->name('film.index');
+Route::get('/films', [FilmController::class,'index'])->name('films.index');
