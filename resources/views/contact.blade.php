@@ -1,27 +1,38 @@
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-    <title>cinehub</title>
-    @vite('resources/css/app.css')
-</head>
-<body>
-<x-header></x-header>
-<x-navigation></x-navigation>
+<x-layouts.app>
 
-<h1>nous contacter</h1>
 
-<form action="/submit_contact" method="POST">
-    <label for="name">Nom :</label>
-    <input type="text" id="name" name="name" required><br><br>
+<main class="flex-grow container mx-auto px-6 py-12">
+    <section class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+        <h1 class="text-3xl font-bold text-indigo-600 mb-6 text-center">Nous contacter</h1>
 
-    <label for="email">Email :</label>
-    <input type="email" id="email" name="email" required><br><br>
+        <form action="/submit_contact" method="POST" class="space-y-4">
+            <div>
+                <label for="name" class="block text-gray-700 font-semibold mb-1">Nom :</label>
+                <input type="text" id="name" name="name" required
+                       class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+            </div>
 
-    <label for="message">Message :</label><br>
-    <textarea id="message" name="message" rows="4" cols="50" required></textarea><br><br>
+            <div>
+                <label for="email" class="block text-gray-700 font-semibold mb-1">Email :</label>
+                <input type="email" id="email" name="email" required
+                       class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+            </div>
 
-    <button type="submit">Envoyer</button>
-</form>
-<x-footer></x-footer>
-</body>
-</html>
+            <div>
+                <label for="message" class="block text-gray-700 font-semibold mb-1">Message :</label>
+                <textarea id="message" name="message" rows="5" required
+                          class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+            </div>
+
+            <div class="text-center">
+                <button type="submit"
+                        class="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-lg shadow hover:bg-indigo-500 transition-colors">
+                    Envoyer
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+
+</x-layouts.app>
+

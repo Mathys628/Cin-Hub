@@ -7,7 +7,7 @@ services:
             dockerfile: Dockerfile
         container_name: cinehub-app
         restart: unless-stopped
-        working_dir: /var/www
+        working_dir: /var/www:z
         volumes:
             - .:/var/www:z
         networks:
@@ -34,7 +34,7 @@ services:
             POSTGRES_USER: laravel
             POSTGRES_PASSWORD: secret
         volumes:
-            - dbdata:/var/lib/postgresql/data
+            - dbdata:/var/lib/postgresql/data:z
         ports:
             - "5432:5432"
         networks:
