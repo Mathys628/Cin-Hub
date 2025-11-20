@@ -38,4 +38,86 @@ class FilmController extends Controller{
         ]);
     }
 
+    public function create()
+    {
+        return view('films.create');
+    }
+
+    /**
+     * ENREGISTREMENT D'UN FILM
+     */
+    public function store(Request $request)
+    {
+        // Validation
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'media' => 'nullable|url',
+            'duree' => 'nullable|integer|min:1'
+        ]);
+
+        // Création
+        $film = new Film();
+        $film->titre = $request->input('titre');
+        $film->description = $request->input('description');
+        $film->media = $request->input('media');
+        $film->duree = $request->input('duree');
+        $film->save();
+
+        return redirect()->route('films.index')->with('success', 'Film créé avec succès.');
+    }
+
+    /**
+     * AFFICHER UN FILM
+     */
+    public function show($id)
+    {
+        $film = Film::findOrFail($id);
+        return view('films.show', compact('film'));
+    }
+
+    /**
+     * FORMULAIRE D'ÉDITION
+     */
+    public function edit($id)
+    {
+        $film = Film::findOrFail($id);
+        return view('films.edit', compact('film'));
+    }
+
+    /**
+     * MISE À JOUR D'UN FILM
+     */
+    public function update(Request $request, $id)
+    {
+        // Validation
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'media' => 'nullable|url',
+            'duree' => 'nullable|integer|min:1'
+        ]);
+
+        // Mise à jour
+        $film = Film::findOrFail($id);
+        $film->titre = $request->input('titre');
+        $film->description = $request->input('description');
+        $film->media = $request->input('media');
+        $film->duree = $request->input('duree');
+        $film->save();
+
+        return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
+    }
+
+    /**
+     * SUPPRIMER UN FILM
+     */
+    public function destroy($id)
+    {
+        $film = Film::findOrFail($id);
+        $film->delete();
+
+        return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
+    }
 }
+
