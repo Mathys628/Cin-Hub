@@ -1,7 +1,4 @@
 <div class="max-w-md mx-auto bg-gray-800 text-white rounded-xl shadow-md overflow-hidden my-4 hover:shadow-lg transition-shadow duration-300">
-    @if($film->media)
-        <img src="{{ $film->media }}" alt="{{ $film->titre ?? 'Titre inconnu' }}" class="w-full h-64 object-cover">
-    @endif
     <div class="p-6">
         <h2 class="text-2xl font-bold mb-2">{{ $film->titre ?? 'Titre inconnu' }}</h2>
 
