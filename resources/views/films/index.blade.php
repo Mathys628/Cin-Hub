@@ -18,9 +18,10 @@
             @if($films->isNotEmpty())
                 <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach($films as $film)
-                        <x-film :film="$film" />
+                        <x-film :film="$film"/>
                     @endforeach
                 </ul>
+
             @else
                 <h3 class="text-xl text-gray-400">Aucun film trouvé</h3>
             @endif
