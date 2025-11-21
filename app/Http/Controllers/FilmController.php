@@ -38,4 +38,93 @@ class FilmController extends Controller{
         ]);
     }
 
+    public function create()
+    {
+        return view('films.create');
+    }
+
+    /**
+     * ENREGISTREMENT D'UN FILM
+     */
+    public function store(Request $request)
+    {
+        // Validation
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'date_sortie' => 'required|date',
+            'synopsis' => 'nullable|string',
+            'duree' => 'required|integer|min:1',
+            'note' => 'nullable|numeric|min:0|max:5',
+            'media' => 'nullable|url'
+        ]);
+
+        // Création
+        $film = new Film();
+        $film->titre = $request->input('titre');
+        $film->date_sortie = $request->input('date_sortie');
+        $film->synopsis = $request->input('synopsis');
+        $film->duree = $request->input('duree');
+        $film->note = $request->input('note');
+        $film->media = $request->input('media');
+        $film->save();
+
+        return redirect()->route('films.index')->with('success', 'Film créé avec succès.');
+    }
+
+    /**
+     * AFFICHER UN FILM
+     */
+    public function show($id)
+    {
+        $film = Film::findOrFail($id);
+        return view('films.show', compact('film'));
+    }
+
+    /**
+     * FORMULAIRE D'ÉDITION
+     */
+    public function edit($id)
+    {
+        $film = Film::findOrFail($id);
+        return view('films.edit', compact('film'));
+    }
+
+    /**
+     * MISE À JOUR D'UN FILM
+     */
+    public function update(Request $request, $id)
+    {
+        // Validation
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'date_sortie' => 'required|date',
+            'synopsis' => 'nullable|string',
+            'duree' => 'required|integer|min:1',
+            'note' => 'nullable|numeric|min:0|max:5',
+            'media' => 'nullable|url'
+        ]);
+
+        // Mise à jour
+        $film = Film::findOrFail($id);
+        $film->titre = $request->input('titre');
+        $film->date_sortie = $request->input('date_sortie');
+        $film->synopsis = $request->input('synopsis');
+        $film->duree = $request->input('duree');
+        $film->note = $request->input('note');
+        $film->media = $request->input('media');
+        $film->save();
+
+        return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
+    }
+    /**
+     * SUPPRIMER UN FILM
+     */
+    public function destroy($id)
+    {
+        $film = Film::findOrFail($id);
+        $film->delete();
+
+        return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
+    }
 }
+
