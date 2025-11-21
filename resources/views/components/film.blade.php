@@ -29,4 +29,10 @@
             </p>
         @endif
     </div>
+        <div class="px-6 pb-6">
+            <a href="{{ route('films.show', $film) }}"
+               class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200">
+                En savoir plus
+            </a>
+        </div>
 </div>

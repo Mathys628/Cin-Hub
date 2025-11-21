@@ -2,38 +2,36 @@
     <main class="container mx-auto px-6 py-8">
         <h1 class="text-3xl font-bold mb-6">Ajouter un nouveau film</h1>
 
-
-
         <form action="{{ route('films.store') }}" method="POST">
             @csrf
 
             <div class="mb-4">
-                <label for="titre" class="block text-white mb-2">Titre</label>
+                <label for="titre" class="block text-black mb-2">Titre</label>
                 <input type="text" name="titre" id="titre" value="{{ old('titre') }}" class="w-full p-2 rounded bg-gray-700 text-white" required>
             </div>
 
             <div class="mb-4">
-                <label for="media" class="block text-white mb-2">URL de l’affiche</label>
+                <label for="media" class="block text-black mb-2">URL de l’affiche</label>
                 <input type="text" name="media" id="media" value="{{ old('media') }}" class="w-full p-2 rounded bg-gray-700 text-white">
             </div>
 
             <div class="mb-4">
-                <label for="synopsis" class="block text-white mb-2">Synopsis</label>
+                <label for="synopsis" class="block text-black mb-2">Synopsis</label>
                 <textarea name="synopsis" id="synopsis" class="w-full p-2 rounded bg-gray-700 text-white">{{ old('synopsis') }}</textarea>
             </div>
 
             <div class="mb-4">
-                <label for="date_sortie" class="block text-white mb-2">Date de sortie</label>
+                <label for="date_sortie" class="block text-black mb-2">Date de sortie</label>
                 <input type="date" name="date_sortie" id="date_sortie" value="{{ old('date_sortie') }}" class="w-full p-2 rounded bg-gray-700 text-white">
             </div>
 
             <div class="mb-4">
-                <label for="duree" class="block text-white mb-2">Durée (minutes)</label>
+                <label for="duree" class="block text-black mb-2">Durée (minutes)</label>
                 <input type="number" name="duree" id="duree" value="{{ old('duree') }}" class="w-full p-2 rounded bg-gray-700 text-white">
             </div>
 
             <div class="mb-4">
-                <label for="note" class="block text-white mb-2">Note moyenne</label>
+                <label for="note" class="block text-black mb-2">Note moyenne</label>
                 <input type="number" name="note" id="note" step="0.1" min="0" max="5" value="{{ old('note') }}" class="w-full p-2 rounded bg-gray-700 text-white">
             </div>
 
