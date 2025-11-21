@@ -1,5 +1,16 @@
 <div class="max-w-md mx-auto bg-gray-800 text-white rounded-xl shadow-md overflow-hidden my-4 hover:shadow-lg transition-shadow duration-300">
     <div class="p-6">
+
+        <div class="max-w-md mx-auto bg-gray-800 rounded-xl shadow-md overflow-hidden my-4 hover:shadow-lg transition-shadow duration-300">
+            <img
+                 src="{{ $film->media == 'https://c8.alamy.com/compfr/2jkyd0t/l-affiche-de-film-creation-2010-2jkyd0t.jpg'
+            ? $film->media
+            : asset('https://us.123rf.com/450wm/koblizeek/koblizeek2204/koblizeek220400315/185376169-aucun-symbole-de-vecteur-d-image-ic%C3%B4ne-disponible-manquante-pas-de-galerie-pour-cet-espace-r%C3%A9serv%C3%A9.jpg?ver=6') }}"
+                alt="{{ $film->titre }}"
+                class="w-full h-64 object-cover">
+
+        </div>
+
         <h2 class="text-2xl font-bold mb-2">{{ $film->titre ?? 'Titre inconnu' }}</h2>
 
         @if($film->date_sortie)
@@ -25,5 +36,6 @@
                 Synopsis : <span class="text-white">{{ \Illuminate\Support\Str::limit($film->synopsis, 100) }}</span>
             </p>
         @endif
+
     </div>
 </div>

@@ -19,6 +19,7 @@ class Film extends Model
         'synopsis',
         'duree',
         'note',
+        'media'
     ];
 
 
