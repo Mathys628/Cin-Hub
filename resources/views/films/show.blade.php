@@ -1,9 +1,15 @@
 <x-layouts.app>
     <main class="container mx-auto px-6 py-8">
         <div class="max-w-4xl mx-auto bg-gray-800 text-white rounded-xl shadow-md overflow-hidden">
-            @if($film->media)
-                <img src="{{ $film->media }}" alt="{{ $film->titre }}" class="w-full h-96 object-cover">
-            @endif
+            <div class="max-w-md mx-auto bg-gray-800 rounded-xl shadow-md overflow-hidden my-4 hover:shadow-lg transition-shadow duration-300">
+                <img
+                    src="{{ $film->media == 'https://c8.alamy.com/compfr/2jkyd0t/l-affiche-de-film-creation-2010-2jkyd0t.jpg'
+            ? $film->media
+            : asset('https://us.123rf.com/450wm/koblizeek/koblizeek2204/koblizeek220400315/185376169-aucun-symbole-de-vecteur-d-image-ic%C3%B4ne-disponible-manquante-pas-de-galerie-pour-cet-espace-r%C3%A9serv%C3%A9.jpg?ver=6') }}"
+                    alt="{{ $film->titre }}"
+                    class="w-full h-auto object-contain">
+
+            </div>
 
             <div class="p-6">
                 <h1 class="text-3xl font-bold mb-4">{{ $film->titre ?? 'Titre inconnu' }}</h1>

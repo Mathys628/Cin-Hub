@@ -7,7 +7,7 @@
             ? $film->media
             : asset('https://us.123rf.com/450wm/koblizeek/koblizeek2204/koblizeek220400315/185376169-aucun-symbole-de-vecteur-d-image-ic%C3%B4ne-disponible-manquante-pas-de-galerie-pour-cet-espace-r%C3%A9serv%C3%A9.jpg?ver=6') }}"
                 alt="{{ $film->titre }}"
-                class="w-full h-64 object-cover">
+                class="w-full h-auto object-contain">
 
         </div>
 
