@@ -9,7 +9,7 @@
 
             <div class="mb-4">
                 <label for="titre" class="block text-white mb-2">Titre</label>
-                <input type="text" name="titre" id="titre" value="{{ old('titre', $film->titre) }}" class="w-full p-2 rounded bg-gray-700 text-white" required>
+                <input type="text" name="titre" id="titre" value="{{ old('titre', $film->titre) }}" class="w-full p-2 rounded bg-gray-700 text-white" >
             </div>
 
             <div class="mb-4">
@@ -34,7 +34,7 @@
 
             <div class="mb-4">
                 <label for="note" class="block text-white mb-2">Note moyenne</label>
-                <input type="number" name="note" id="note" step="0.1" min="0" max="5" value="{{ old('note', $film->note) }}" class="w-full p-2 rounded bg-gray-700 text-white">
+                <input type="number" name="note" id="note" step="0.1"  value="{{ old('note', $film->note) }}" class="w-full p-2 rounded bg-gray-700 text-white">
             </div>
 
             <button type="submit" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded">Mettre à jour</button>
