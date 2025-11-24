@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('titre');
             $table->date('date_sortie');
-            $table->text('synopsis');
+            $table->text('synopsis')->nullable();
             $table->integer('duree');
             $table->float('note'); // note moyenne sur 5
             $table->timestamps();
