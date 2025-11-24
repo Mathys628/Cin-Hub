@@ -4,7 +4,6 @@
         <div class="flex-1 bg-white text-gray-900">
             <div class="container mx-auto px-6 py-8 flex-1">
 
-                {{-- Messages flash + erreurs --}}
                 @if(session('success'))
                     <div class="bg-green-600 text-white p-3 rounded-lg mb-6">
                         {{ session('success') }}
