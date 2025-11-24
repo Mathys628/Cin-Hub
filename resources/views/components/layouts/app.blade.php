@@ -11,7 +11,18 @@
 
 <x-header/>
 
+
 <x-navigation/>
+
+@if ($errors->any())
+    <div class="bg-red-600 text-white p-3 rounded-lg mb-6 text-center">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
     {{$slot}}
 
