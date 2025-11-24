@@ -16,8 +16,8 @@ Route::get('/presentation', function () {
 })->name('presentation');
 
 
-// 🔥 Route index personnalisée (tu l'avais déjà)
-Route::get('/films', [FilmController::class, 'index'])->name('films.index');
+
+Route::get('/films', [FilmController::class,'index'])->name('films.index');
 
 
 // 🔥 CRUD complet pour les films

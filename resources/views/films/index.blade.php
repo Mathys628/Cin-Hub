@@ -13,14 +13,23 @@
                 <button type="submit" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-1 rounded">Filtrer</button>
             </form>
 
-            <h1 class="text-3xl font-bold mb-6">Liste des films</h1>
+
+            <div class="mb-6 flex items-center">
+                <h1 class="text-3xl font-bold">Liste des films</h1>
+                <a href="{{ route('films.create') }}"
+                   class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm ml-4">
+                    Ajouter un film
+                </a>
+            </div>
+
 
             @if($films->isNotEmpty())
                 <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach($films as $film)
-                        <x-film :film="$film" />
+                        <x-film :film="$film"/>
                     @endforeach
                 </ul>
+
             @else
                 <h3 class="text-xl text-gray-400">Aucun film trouvé</h3>
             @endif
