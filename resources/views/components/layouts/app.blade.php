@@ -15,7 +15,7 @@
 <x-navigation/>
 
 @if ($errors->any())
-    <div class="alert alert-danger">
+    <div class="bg-red-600 text-white p-3 rounded-lg mb-6 text-center">
         <ul>
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>

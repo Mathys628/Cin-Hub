@@ -3,8 +3,6 @@
         <h1 class="text-3xl font-bold mb-6">Ajouter un nouveau film</h1>
 
 
-
-
         <form action="{{ route('films.store') }}" method="POST">
             @csrf
 
