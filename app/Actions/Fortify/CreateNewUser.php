@@ -20,19 +20,25 @@ class CreateNewUser implements CreatesNewUsers
     public function create(array $input): User
     {
         Validator::make($input, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required',
-                'string',
-                'email',
-                'max:255',
-                Rule::unique(User::class),
-            ],
-            'password' => $this->passwordRules(),
+            'prenom' => ['required', 'string', 'max:255'],
+            'nom' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'prenom.required' => 'Le prénom est obligatoire.',
+            'prenom.max' => 'Le prénom ne peut pas dépasser 255 caractères.',
+            'nom.required' => 'Le nom est obligatoire.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+            'email.required' => 'L’email est obligatoire.',
+            'email.email' => 'L’email doit être une adresse valide.',
+            'email.unique' => 'Cet email est déjà utilisé.',
+            'password.required' => 'Le mot de passe est obligatoire.',
+            'password.min' => 'Le mot de passe doit faire au moins 8 caractères.',
+            'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
         ])->validate();
 
         return User::create([
-            'name' => $input['name'],
+            'name' => $input['nom'] . ' ' .$input['prenom'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
         ]);
