@@ -49,9 +49,19 @@
                         <i class="fa-solid fa-caret-down"></i>
                         <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-400 transition-all group-hover:w-full"></span>
                     </button>
-                    <div x-show="open" @click.away="open = false"
-                         class="absolute right-0 mt-2 w-48 bg-white text-gray-900 border border-gray-200 rounded-md shadow-lg z-10">
-                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">Profil</a>
+
+                    {{-- Dropdown Profil --}}
+                    <div
+                        x-show="open"
+                        @click.away="open = false"
+                        x-transition
+                        class="absolute right-0 mt-2 w-48 bg-white text-gray-900 border border-gray-200 rounded-md shadow-lg z-10"
+                    >
+                        <a href="{{ route('profil.show') }}"
+                           class="block px-4 py-2 hover:bg-gray-100">
+                            Profil
+                        </a>
+
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="w-full text-left px-4 py-2 hover:bg-gray-100">
