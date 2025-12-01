@@ -38,8 +38,7 @@ class CreateNewUser implements CreatesNewUsers
         ])->validate();
 
         return User::create([
-            'prenom' => $input['prenom'],
-            'nom' => $input['nom'],
+            'name' => $input['nom'] . ' ' .$input['prenom'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
         ]);

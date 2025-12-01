@@ -25,7 +25,7 @@
 
                         <!-- Email -->
                         <div>
-                            <x-label for="email" class="mb-2 text-gray-300" :value="__('Adresse mail')" />
+                            <x-label for="email" class="mb-2 text-white" :value="__('Adresse mail')" />
                             <x-input id="email"
                                      class="block w-full bg-gray-900 border-gray-700 text-white"
                                      type="email" name="email" :value="old('email')" required/>
@@ -34,7 +34,7 @@
                         <!-- Password -->
                         <div>
                             <div class="flex justify-between items-center mb-2">
-                                <x-label for="password" class="text-gray-300" :value="__('Mot de passe')" />
+                                <x-label for="password" class="text-white" :value="__('Mot de passe')" />
                                 <a class="text-sm text-indigo-400 hover:underline"
                                    href="{{ route('password.request') }}">
                                     Mot de passe oublié ?
