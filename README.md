@@ -29,3 +29,5 @@ podman-compose exec app php artisan migrate
 ```
 L'application est ensuite accessible à l'adresse [http://localhost:8000](http://localhost:8000).
 
+##Liens des Tags
+[Tags 1](https://gitlab.univ-artois.fr/romain_delelis1/projet-cinehub/-/tags/Jalon1)
