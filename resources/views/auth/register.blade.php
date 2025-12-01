@@ -1,48 +1,71 @@
+<x-layouts.app>
 
-<form method="POST" action="{{ route('register') }}">
-@csrf
+    <div class="mx-auto max-w-xl mb-10">
+        <div class="mt-10 bg-gray-800 border border-gray-700 rounded-xl shadow-lg">
+            <div class="p-6 sm:p-8">
 
-<!-- Prénom -->
-<div>
-    <label for="prenom">Prénom</label>
-    <input id="prenom" type="text" name="prenom" value="{{ old('prenom') }}" required autofocus>
-    @error('prenom')
-    <span class="text-red-500">{{ $message }}</span>
-    @enderror
-</div>
+                <div class="text-center">
+                    <h1 class="block text-3xl font-extrabold text-indigo-400 uppercase">
+                        Inscription
+                    </h1>
+                    <p class="mt-2 text-sm text-gray-300">
+                        Déjà un compte ?
+                        <a class="text-indigo-400 hover:underline font-medium"
+                           href="{{ route('login') }}">
+                            Connectez-vous ici
+                        </a>
+                    </p>
+                </div>
 
-<!-- Nom -->
-<div>
-    <label for="nom">Nom</label>
-    <input id="nom" type="text" name="nom" value="{{ old('nom') }}" required>
-    @error('nom')
-    <span class="text-red-500">{{ $message }}</span>
-    @enderror
-</div>
+                <form method="POST" action="{{ route('register') }}" class="mt-6">
+                    @csrf
 
-<!-- Email -->
-<div>
-    <label for="email">Email</label>
-    <input id="email" type="email" name="email" value="{{ old('email') }}" required>
-    @error('email')
-    <span class="text-red-500">{{ $message }}</span>
-    @enderror
-</div>
+                        <div>
+                            <x-label for="prenom">Prénom</x-label>
+                            <x-input id="prenom" type="text" name="prenom" value="{{ old('prenom') }}" required autofocus />
+                            @error('prenom')
+                            <span class="text-red-500">{{ $message }}</span>
+                            @enderror
+                        </div>
 
-<!-- Mot de passe -->
-<div>
-    <label for="password">Mot de passe</label>
-    <input id="password" type="password" name="password" required>
-    @error('password')
-    <span class="text-red-500">{{ $message }}</span>
-    @enderror
-</div>
+                        <div>
+                            <x-label for="nom">Nom</x-label>
+                            <x-input id="nom" type="text" name="nom" value="{{ old('nom') }}" required />
+                            @error('nom')
+                            <span class="text-red-500">{{ $message }}</span>
+                            @enderror
+                        </div>
 
-<!-- Confirmation du mot de passe -->
-<div>
-    <label for="password_confirmation">Confirmer le mot de passe</label>
-    <input id="password_confirmation" type="password" name="password_confirmation" required>
-</div>
+                        <div>
+                            <x-label for="email" class="mb-2 text-gray-300" :value="__('Adresse mail')" />
+                            <x-input id="email"
+                                     class="block w-full bg-gray-900 border-gray-700 text-white"
+                                     type="email" name="email" :value="old('email')" required />
+                        </div>
 
-<button type="submit">S’inscrire</button>
-</form>
+                        <div>
+                            <x-label for="password" class="mb-2 text-gray-300" :value="__('Mot de passe')" />
+                            <x-input id="password"
+                                     class="block w-full bg-gray-900 border-gray-700 text-white"
+                                     type="password" name="password" required autocomplete="new-password" />
+                        </div>
+
+                        <div>
+                            <x-label for="password_confirmation" class="mb-2 text-gray-300" :value="__('Confirmer le mot de passe')" />
+                            <x-input id="password_confirmation"
+                                     class="block w-full bg-gray-900 border-gray-700 text-white"
+                                     type="password" name="password_confirmation" required />
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-3 rounded-lg bg-indigo-500 text-white font-medium hover:bg-indigo-600 transition">
+                            {{ __('Créer un compte') }}
+                        </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</x-layouts.app>
