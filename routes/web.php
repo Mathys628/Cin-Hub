@@ -6,6 +6,7 @@ use App\Http\Controllers\FilmController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
 
+// Pages publiques
 Route::get('/', function () {
     return view('home');
 })->name('home');
@@ -18,18 +19,10 @@ Route::get('/presentation', function () {
     return view('presentation');
 })->name('presentation');
 
+// Films accessibles à tous (anonymes inclus)
 Route::get('/films', [FilmController::class, 'index'])->name('films.index');
 
-Route::get('/films/create', [FilmController::class, 'create'])->name('films.create');
-Route::post('/films', [FilmController::class, 'store'])->name('films.store');
-
-Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
-
-Route::get('/films/{film}/edit', [FilmController::class, 'edit'])->name('films.edit');
-Route::put('/films/{film}', [FilmController::class, 'update'])->name('films.update');
-
-Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
-
+// Routes pour la récupération de mot de passe (guest)
 Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
     ->middleware(['guest'])
     ->name('password.request');
@@ -46,14 +39,26 @@ Route::post('/reset-password', [NewPasswordController::class, 'store'])
     ->middleware(['guest'])
     ->name('password.store');
 
-
+// Routes accessibles aux utilisateurs authentifiés (user, gestionnaire, admin)
 Route::middleware(['auth'])->group(function () {
 
+    // Détails d’un film
+    Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
+
+    // Profil utilisateur
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
     Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
-
     Route::patch('/profil', [ProfilController::class, 'update'])->name('profil.update');
     Route::patch('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password.update');
-
     Route::delete('/profil', [ProfilController::class, 'destroy'])->name('profil.destroy');
+});
+
+// Routes réservées aux gestionnaires et administrateurs pour gérer les films
+Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
+    Route::get('/films/create', [FilmController::class, 'create'])->name('films.create');
+    Route::post('/films', [FilmController::class, 'store'])->name('films.store');
+
+    Route::get('/films/{film}/edit', [FilmController::class, 'edit'])->name('films.edit');
+    Route::put('/films/{film}', [FilmController::class, 'update'])->name('films.update');
+    Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
 });
