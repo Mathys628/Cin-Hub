@@ -4,9 +4,9 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Pages publiques
 Route::get('/', function () {
     return view('home');
 })->name('home');
@@ -19,21 +19,28 @@ Route::get('/presentation', function () {
     return view('presentation');
 })->name('presentation');
 
-// Films accessibles à tous (anonymes inclus)
 Route::get('/films', [FilmController::class, 'index'])->name('films.index');
 
-// Routes pour la récupération de mot de passe (guest)
+Route::get('/films/create', [FilmController::class, 'create'])->name('films.create');
+Route::post('/films', [FilmController::class, 'store'])->name('films.store');
+
+Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
+
+Route::get('/films/{film}/edit', [FilmController::class, 'edit'])->name('films.edit');
+Route::put('/films/{film}', [FilmController::class, 'update'])->name('films.update');
+
+Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
 
 Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
-    ->middleware('guest')
+    ->middleware(['guest'])
     ->name('password.request');
 
 Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
-    ->middleware('guest')
+    ->middleware(['guest'])
     ->name('password.email');
 
 Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])
-    ->middleware('guest')
+    ->middleware(['guest'])
     ->name('password.reset');
 
 Route::post('/reset-password', [NewPasswordController::class, 'store'])
@@ -68,6 +75,13 @@ Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
 
 
     // routes pour gerer les commentaires
+});
+
+
+Route::middleware(['auth', 'is_admin'])->group(function () {
+
+    Route::resource('users', UserController::class)->except(['show']);
+
 });
 
 // Routes réservées aux gestionnaires et administrateurs pour gérer les films
