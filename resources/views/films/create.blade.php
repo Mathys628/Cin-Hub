@@ -12,8 +12,16 @@
             </div>
 
             <div class="mb-4">
-                <label for="media" class="block text-black mb-2">URL de l’affiche</label>
-                <input type="text" name="media" id="media" value="{{ old('media') }}" class="w-full p-2 rounded bg-gray-700 text-white">
+                <label class="block text-black mb-2">URL(s) des médias</label>
+
+                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2"
+                       placeholder="https://exemple.com/image1.jpg">
+
+                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2"
+                       placeholder="https://exemple.com/image2.jpg">
+
+                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2"
+                       placeholder="https://exemple.com/affiche.png">
             </div>
 
             <div class="mb-4">

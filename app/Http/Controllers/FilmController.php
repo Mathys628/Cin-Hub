@@ -65,13 +65,21 @@ class FilmController extends Controller
             'synopsis' => 'nullable|string',
             'duree' => 'required|integer|min:1',
             'note' => 'nullable|numeric|min:0|max:5',
-            'media' => 'nullable|url'
+            'medias.*' => 'nullable|url'
         ]);
 
-        $validated['media'] = $validated['media']
-            ?? "https://via.placeholder.com/300x450.png/005599?text=movie";
+        $film=Film::create($validated);
+        if ($request->has('medias')) {
+            foreach ($request->medias as $url) {
+                if ($url) {
+                    $film->medias()->create([
+                        'url' => $url,
+                        'type' => 'image'
+                    ]);
+                }
+            }
+        }
 
-        Film::create($validated);
 
         return redirect()->route('films.index')
             ->with('success', 'Film créé avec succès.');
@@ -100,10 +108,21 @@ class FilmController extends Controller
             'synopsis' => 'nullable|string',
             'duree' => 'required|integer|min:1',
             'note' => 'nullable|numeric|min:0|max:5',
-            'media' => 'nullable|url'
+            'medias.*' => 'nullable|url'
         ]);
 
         $film->update($validated);
+
+        if ($request->has('medias')) {
+            foreach ($request->medias as $url) {
+                if ($url) {
+                    $film->medias()->create([
+                        'url' => $url,
+                        'type' => 'image'
+                    ]);
+                }
+            }
+        }
 
         return redirect()->route('films.index')
             ->with('success', 'Film mis à jour avec succès.');

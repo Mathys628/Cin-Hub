@@ -13,8 +13,24 @@
             </div>
 
             <div class="mb-4">
-                <label for="media" class="block text-black mb-2">URL de l’affiche</label>
-                <input type="text" name="media" id="media" value="{{ old('media', $film->media) }}" class="w-full p-2 rounded bg-gray-700 text-white">
+                <label class="block text-white mb-2">Médias existants :</label>
+                <div class="grid grid-cols-3 gap-4">
+                    @foreach($film->medias as $media)
+                        <div class="bg-gray-800 p-2 rounded">
+                            <img src="{{ $media->url }}" class="w-full h-32 object-cover rounded">
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-white mb-2">Ajouter de nouveaux médias (URL)</label>
+
+                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2"
+                       placeholder="https://exemple.com/nouveau1.jpg">
+
+                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2"
+                       placeholder="https://exemple.com/nouveau2.png">
             </div>
 
             <div class="mb-4">
