@@ -37,14 +37,20 @@
                 @endif
 
                 <div class="mt-6 flex gap-4">
-                    <a href="{{ route('films.edit', $film->id) }}" class="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded">Modifier</a>
+                    {{-- Modifier et Supprimer visibles uniquement pour gestionnaire et admin --}}
+                    @auth
+                        @if(in_array(auth()->user()->role, ['gestionnaire', 'admin']))
+                            <a href="{{ route('films.edit', $film->id) }}" class="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded">Modifier</a>
 
-                    <form action="{{ route('films.destroy', $film->id) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce film ?');">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">Supprimer</button>
-                    </form>
+                            <form action="{{ route('films.destroy', $film->id) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce film ?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">Supprimer</button>
+                            </form>
+                        @endif
+                    @endauth
 
+                    {{-- Retour à la liste visible pour tous --}}
                     <a href="{{ route('films.index') }}" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded">Retour à la liste</a>
                 </div>
             </div>
