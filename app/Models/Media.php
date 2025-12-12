@@ -17,8 +17,4 @@ class Media extends Model
         return $this->belongsTo(Film::class);
     }
 
-    public function isExternal()
-    {
-        return str_starts_with($this->url, 'http');
-    }
 }

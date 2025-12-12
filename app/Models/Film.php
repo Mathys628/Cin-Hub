@@ -33,10 +33,6 @@ class Film extends Model
         return $this->hasMany(Media::class);
     }
 
-    public function getAfficheAttribute()
-    {
-        return $this->medias->first()?->url;
-    }
     public function genres()
     {
         return $this->belongsToMany(Genre::class, 'film_genre');
