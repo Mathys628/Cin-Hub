@@ -13,6 +13,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(FilmSeeder::class);
+        $this->call([
+            GenreSeeder::class,
+            ActeurSeeder::class,
+            FilmSeeder::class,
+            FilmGenreSeeder::class,
+            ParticipeSeeder::class,
+        ]);
     }
 }
