@@ -27,6 +27,18 @@
                     <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-400 transition-all group-hover:w-full"></span>
                 </a>
             </li>
+
+            {{-- Bouton Users pour admin --}}
+            @auth
+                @if(auth()->user()->role === 'admin')
+                    <li>
+                        <a href="{{ route('users.index') }}" class="relative group py-2 text-white hover:text-indigo-400">
+                            Users
+                            <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-400 transition-all group-hover:w-full"></span>
+                        </a>
+                    </li>
+                @endif
+            @endauth
         </ul>
 
         {{-- Liens connexion / profil à droite --}}
