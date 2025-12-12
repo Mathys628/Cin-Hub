@@ -19,13 +19,23 @@ class Film extends Model
         'date_sortie',
         'synopsis',
         'duree',
-        'note',
-        'media'
+        'note'
     ];
 
     public function commentaires(): HasMany
     {
         return $this->hasMany(Commentaire::class);
+    }
+
+
+    public function medias()
+    {
+        return $this->hasMany(Media::class);
+    }
+
+    public function getAfficheAttribute()
+    {
+        return $this->medias->first()?->url;
     }
 
 }

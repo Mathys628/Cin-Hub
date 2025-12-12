@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(FilmSeeder::class);
+        $this->call(MediaSeeder::class);
         $this->call(CommentaireSeeder::class);
 
         $admin = User::factory()->create([
