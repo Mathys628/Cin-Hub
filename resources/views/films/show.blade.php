@@ -45,6 +45,12 @@
                     {{-- Retour à la liste visible pour tous --}}
                     <a href="{{ route('films.index') }}" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded">Retour à la liste</a>
                 </div>
+
+                <p class="mt-4"><strong>Genres :</strong>
+                    @foreach($film->genres as $genre)
+                        <span class="inline-block bg-gray-200 text-gray-800 px-2 py-1 rounded mr-1">{{ $genre->nom }}</span>
+                    @endforeach
+                </p>
             </div>
         </div>
     </main>

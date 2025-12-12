@@ -44,6 +44,20 @@
                 <input type="number" name="note" id="note" step="0.1" min="0" max="5" value="{{ old('note') }}" class="w-full p-2 rounded bg-gray-700 text-white">
             </div>
 
+            <div class="mb-4">
+                <label class="block text-black mb-2">Genres :</label>
+                <div class="flex flex-wrap gap-2">
+                    @foreach($genres as $genre)
+                        <label class="inline-flex items-center bg-gray-700 text-white px-3 py-1 rounded cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="{{ $genre->id }}"
+                                   class="mr-2"
+                                   @if(isset($film) && $film->genres->contains($genre->id)) checked @endif>
+                            {{ $genre->nom }}
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
             <button type="submit" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded">Ajouter le film</button>
         </form>
     </main>

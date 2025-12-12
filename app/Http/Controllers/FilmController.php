@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Genre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Gate;
@@ -49,8 +50,8 @@ class FilmController extends Controller
     public function create()
     {
         Gate::authorize('create', Film::class);
-
-        return view('films.create');
+        $genres = Genre::all();
+        return view('films.create', compact('genres'));
     }
 
     /**
@@ -67,7 +68,8 @@ class FilmController extends Controller
             'duree' => 'required|integer|min:1',
             'note' => 'nullable|numeric|min:0|max:5',
             'medias.*' => 'nullable|url',
-            'media_files.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,pdf|max:20480'
+            'media_files.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,pdf|max:20480',
+            'genres.*' => 'nullable|exists:genres,id'
         ]);
 
         $film=Film::create($validated);
@@ -95,7 +97,7 @@ class FilmController extends Controller
             }
         }
 
-
+        $film->genres()->sync($request->input('genres', []));
         return redirect()->route('films.index')
             ->with('success', 'Film créé avec succès.');
     }
@@ -106,8 +108,8 @@ class FilmController extends Controller
     public function edit(Film $film)
     {
         Gate::authorize('update', $film);
-
-        return view('films.edit', compact('film'));
+        $genres = \App\Models\Genre::all();
+        return view('films.edit', compact('film','genres'));
     }
 
     /**
@@ -124,7 +126,8 @@ class FilmController extends Controller
             'duree' => 'required|integer|min:1',
             'note' => 'nullable|numeric|min:0|max:5',
             'medias.*' => 'nullable|url',
-            'media_files.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,pdf|max:20480'
+            'media_files.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,pdf|max:20480',
+            'genres.*' => 'nullable|exists:genres,id'
         ]);
 
         $film->update($validated);
@@ -151,6 +154,22 @@ class FilmController extends Controller
                 ]);
             }
         }
+
+        // Médias via fichiers uploadés
+        if ($request->hasFile('media_files')) {
+            foreach ($request->file('media_files') as $file) {
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $path = $file->storeAs('public/medias', $filename);
+
+                $film->medias()->create([
+                    'url' => Storage::url($path),
+                    'type' => $file->getMimeType()
+                ]);
+            }
+        }
+
+        // Synchronisation des genres
+        $film->genres()->sync($request->input('genres', []));
 
         return redirect()->route('films.index')
             ->with('success', 'Film mis à jour avec succès.');
