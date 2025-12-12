@@ -4,140 +4,121 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Gate;
 use App\Models\Film;
 
-class FilmController extends Controller{
+class FilmController extends Controller
+{
+    /**
+     * Afficher la liste des films (accessible à tous)
+     */
+    public function index(Request $request)
+    {
+        Gate::authorize('viewAny', Film::class);
 
-    public function index(Request $request){
         $query = Film::query();
-
-        $type = $request->input('type', null);
-        $typeCookie = $request->cookie('type', null);
-
-        // Déterminer le type à utiliser
-        if (!isset($type) && !isset($typeCookie)) {
-            $type = 'All';
-        } elseif (!isset($type)) {
-            $type = $typeCookie;
-        }
+        $type = $request->input('type', $request->cookie('type', 'All'));
 
         Cookie::queue('type', $type, 10);
 
-        if ($type == 'court-métrage') {
+        if ($type === 'court-métrage') {
             $query->where('duree', '<', 90);
-        } elseif ($type == 'long-métrage') {
+        } elseif ($type === 'long-métrage') {
             $query->where('duree', '>=', 90);
         }
 
-        // Récupérer les films triés par titre
         $films = $query->orderBy('titre')->get();
 
-        return view('films.index', [
-            'films' => $films,
-            'type' => $type
-        ]);
+        return view('films.index', compact('films', 'type'));
     }
 
-    public function create()
+    /**
+     * Afficher les détails d'un film (authentifié)
+     */
+    public function show(Film $film)
     {
-        return view('films.create');
-    }
+        Gate::authorize('view', $film);
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'titre' => 'required|string|max:255',
-            'date_sortie' => 'required|date',
-            'synopsis' => 'nullable|string',
-            'duree' => 'required|integer|min:1',
-            'note' => 'nullable|numeric|min:0|max:5',
-            'media' => 'nullable|url'
-        ],[
-            'titre.required' => 'Le titre du film est obligatoire.',
-            'titre.max' => 'Le titre ne peut pas dépasser 255 caractères.',
-            'synopsis.string' => 'Le synopsis doit être une chaîne de caractères.',
-            'date_sortie.required' => 'La date de sortie est obligatoire.',
-            'date_sortie.date' => 'La date de sortie doit être une date valide.',
-            'duree.required' => 'La durée est obligatoire.',
-            'duree.integer' => 'La durée doit être un nombre entier.',
-            'duree.min' => 'La durée doit être au moins de 1 minute.',
-            'note.numeric' => 'La note doit être un nombre.',
-            'note.min' => 'La note ne peut pas être inférieure à 0.',
-            'note.max' => 'La note ne peut pas dépasser 5.',
-            'media.url' => 'Le lien média doit être une URL valide.'
-        ]);
-        $film = new Film();
-        $film->titre = $request->input('titre');
-        $film->date_sortie = $request->input('date_sortie');
-        $film->synopsis = $request->input('synopsis');
-        $film->duree = $request->input('duree');
-        $film->note = $request->input('note');
-        if (isset($request->media)) {
-            $film->media = $request->input('media');
-        } else {
-            $film->media = "https://via.placeholder.com/300x450.png/005599?text=movie+ipsam";
-        }
-
-        $film->save();
-
-        return redirect()->route('films.index')->with('success', 'Film créé avec succès.');
-    }
-
-    public function show($id)
-    {
-        $film = Film::findOrFail($id);
         return view('films.show', compact('film'));
     }
 
-    public function edit($id)
+    /**
+     * Formulaire de création (gestionnaire/admin)
+     */
+    public function create()
     {
-        $film = Film::findOrFail($id);
-        return view('films.edit', compact('film'));
+        Gate::authorize('create', Film::class);
+
+        return view('films.create');
     }
 
-
-    public function update(Request $request, $id)
+    /**
+     * Sauvegarder un film (gestionnaire/admin)
+     */
+    public function store(Request $request)
     {
-        $request->validate([
+        Gate::authorize('create', Film::class);
+
+        $validated = $request->validate([
             'titre' => 'required|string|max:255',
             'date_sortie' => 'required|date',
             'synopsis' => 'nullable|string',
             'duree' => 'required|integer|min:1',
             'note' => 'nullable|numeric|min:0|max:5',
             'media' => 'nullable|url'
-        ], [
-            'titre.required' => 'Le titre du film est obligatoire.',
-            'titre.max' => 'Le titre ne peut pas dépasser 255 caractères.',
-            'synopsis.string' => 'Le synopsis doit être une chaîne de caractères.',
-            'date_sortie.required' => 'La date de sortie est obligatoire.',
-            'date_sortie.date' => 'La date de sortie doit être une date valide.',
-            'duree.required' => 'La durée est obligatoire.',
-            'duree.integer' => 'La durée doit être un nombre entier.',
-            'duree.min' => 'La durée doit être au moins de 1 minute.',
-            'note.numeric' => 'La note doit être un nombre.',
-            'note.min' => 'La note ne peut pas être inférieure à 0.',
-            'note.max' => 'La note ne peut pas dépasser 5.',
-            'media.url' => 'Le lien média doit être une URL valide.'
         ]);
 
-        $film = Film::findOrFail($id);
-        $film->titre = $request->input('titre');
-        $film->date_sortie = $request->input('date_sortie');
-        $film->synopsis = $request->input('synopsis');
-        $film->duree = $request->input('duree');
-        $film->note = $request->input('note');
-        $film->media = $request->input('media');
-        $film->save();
+        $validated['media'] = $validated['media']
+            ?? "https://via.placeholder.com/300x450.png/005599?text=movie";
 
-        return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
+        Film::create($validated);
+
+        return redirect()->route('films.index')
+            ->with('success', 'Film créé avec succès.');
     }
 
-    public function destroy($id)
+    /**
+     * Formulaire d'édition (gestionnaire/admin)
+     */
+    public function edit(Film $film)
     {
-        $film = Film::findOrFail($id);
+        Gate::authorize('update', $film);
+
+        return view('films.edit', compact('film'));
+    }
+
+    /**
+     * Mise à jour (gestionnaire/admin)
+     */
+    public function update(Request $request, Film $film)
+    {
+        Gate::authorize('update', $film);
+
+        $validated = $request->validate([
+            'titre' => 'required|string|max:255',
+            'date_sortie' => 'required|date',
+            'synopsis' => 'nullable|string',
+            'duree' => 'required|integer|min:1',
+            'note' => 'nullable|numeric|min:0|max:5',
+            'media' => 'nullable|url'
+        ]);
+
+        $film->update($validated);
+
+        return redirect()->route('films.index')
+            ->with('success', 'Film mis à jour avec succès.');
+    }
+
+    /**
+     * Suppression (gestionnaire/admin)
+     */
+    public function destroy(Film $film)
+    {
+        Gate::authorize('delete', $film);
+
         $film->delete();
 
-        return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
+        return redirect()->route('films.index')
+            ->with('success', 'Film supprimé avec succès.');
     }
 }
-
