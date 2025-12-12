@@ -58,6 +58,38 @@
                 </div>
             </div>
 
+
+            <h2 class="text-xl font-bold mb-2">Ajouter jusqu'à 6 acteurs</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
+                @for($i = 0; $i < 6; $i++)
+                    <div class="border border-gray-500 rounded p-3 bg-gray-800">
+                        <label for="acteurs[{{ $i }}]" class="block mb-1 text-white font-semibold">Acteur {{ $i+1 }}</label>
+                        <select name="acteurs[{{ $i }}]" class="w-full p-1 rounded bg-gray-700 text-white">
+                            <option value="">-- Aucun --</option>
+                            @foreach($acteurs as $acteur)
+                                <option value="{{ $acteur->id }}" @if(isset($film) && $film->acteurs->contains($acteur->id)) selected @endif>
+                                    {{ $acteur->nom }} {{ $acteur->prenom }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <label for="roles[{{ $i }}]" class="block mt-2 mb-1 text-white font-semibold">Rôle</label>
+                        <input type="text" name="roles[{{ $i }}]" class="w-full p-1 rounded bg-gray-700 text-white"
+                               value="{{ old('roles.'.$i) ?? ($film->acteurs[$i]->pivot->role ?? '') }}">
+
+                        <label for="notes[{{ $i }}]" class="block mt-2 mb-1 text-white font-semibold">Note</label>
+                        <input type="number" name="notes[{{ $i }}]" step="0.1" min="0" max="5"
+                               class="w-full p-1 rounded bg-gray-700 text-white"
+                               value="{{ old('notes.'.$i) ?? ($film->acteurs[$i]->pivot->note ?? '') }}">
+                    </div>
+                @endfor
+            </div>
+
+
+
+
+
             <button type="submit" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded">Ajouter le film</button>
         </form>
     </main>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Acteur;
 use App\Models\Genre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -51,7 +52,8 @@ class FilmController extends Controller
     {
         Gate::authorize('create', Film::class);
         $genres = Genre::all();
-        return view('films.create', compact('genres'));
+        $acteurs = Acteur::all();
+        return view('films.create', compact('genres','acteurs'));
     }
 
     /**
@@ -109,7 +111,8 @@ class FilmController extends Controller
     {
         Gate::authorize('update', $film);
         $genres = \App\Models\Genre::all();
-        return view('films.edit', compact('film','genres'));
+        $acteurs = Acteur::all();
+        return view('films.edit', compact('film','genres','acteurs'));
     }
 
     /**
@@ -187,4 +190,23 @@ class FilmController extends Controller
         return redirect()->route('films.index')
             ->with('success', 'Film supprimé avec succès.');
     }
+
+    public function attachActeur(Request $request, Film $film)
+    {
+        $request->validate([
+            'acteur_id' => 'required|exists:acteurs,id',
+            'role' => 'required|string|max:255',
+            'note' => 'nullable|numeric|min:0|max:5',
+        ]);
+
+        $film->acteurs()->syncWithoutDetaching([
+            $request->acteur_id => [
+                'role' => $request->role,
+                'note' => $request->note
+            ]
+        ]);
+
+        return redirect()->back()->with('success', 'Acteur ajouté au film.');
+    }
+
 }

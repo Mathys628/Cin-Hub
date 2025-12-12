@@ -22,7 +22,7 @@ class ParticipeSeeder extends Seeder
                     'film_id' => $film->id,
                     'acteur_id' => $acteur->id,
                     'role' => fake()->jobTitle(),
-                    'note' => fake()->numberBetween(1, 10)
+                    'note' => fake()->numberBetween(1, 5)
                 ]);
             }
         }

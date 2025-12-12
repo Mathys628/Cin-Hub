@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\FilmController;
@@ -60,3 +61,10 @@ Route::middleware(['auth'])->prefix('medias')->group(function () {
     Route::delete('/{id}', [MediaController::class, 'delete'])->name('medias.delete');
 });
 
+Route::middleware(['auth'])->group(function () {
+    Route::get('/acteurs/{acteur}', [ActeurController::class, 'show'])->name('acteurs.show');
+});
+
+
+Route::post('/films/{film}/acteurs', [FilmController::class, 'attachActeur'])
+    ->name('films.acteurs.attach');

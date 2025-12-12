@@ -51,6 +51,17 @@
                         <span class="inline-block bg-gray-200 text-gray-800 px-2 py-1 rounded mr-1">{{ $genre->nom }}</span>
                     @endforeach
                 </p>
+
+                <p><strong>Acteurs :</strong></p>
+                <div class="mt-2 space-y-2">
+                    @foreach($film->acteurs as $acteur)
+                        <x-acteur-card :acteur="$acteur" :pivot="$acteur->pivot"/>
+                    @endforeach
+                </div>
+
+
+
+
             </div>
         </div>
     </main>

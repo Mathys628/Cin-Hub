@@ -78,6 +78,48 @@
                 </div>
             </div>
 
+            {{-- Acteurs existants --}}
+            <h2 class="text-xl font-bold mb-2">Acteurs du film :</h2>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
+                @foreach($film->acteurs as $acteur)
+                    <div class="border border-gray-500 rounded p-3 bg-gray-800">
+                        <p class="font-semibold text-white mb-2">{{ $acteur->nom }} {{ $acteur->prenom }}</p>
+
+                        <label class="block mb-1 text-white font-semibold">Rôle</label>
+                        <input type="text" name="roles_existing[{{ $acteur->id }}]" value="{{ $acteur->pivot->role }}" class="w-full p-1 rounded bg-gray-700 text-white mb-2">
+
+                        <label class="block mb-1 text-white font-semibold">Note</label>
+                        <input type="number" name="notes_existing[{{ $acteur->id }}]" value="{{ $acteur->pivot->note }}" step="0.1" min="0" max="5" class="w-full p-1 rounded bg-gray-700 text-white mb-2">
+
+                        <label class="inline-flex items-center text-white font-semibold mb-2">
+                            <input type="checkbox" name="delete_acteurs[]" value="{{ $acteur->id }}" class="mr-2">
+                            Supprimer
+                        </label>
+                    </div>
+                @endforeach
+            </div>
+
+            {{-- Ajouter de nouveaux acteurs --}}
+            <h2 class="text-xl font-bold mb-2">Ajouter un nouvel acteur :</h2>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
+                @for($i = 0; $i < 4; $i++)
+                    <div class="border border-gray-500 rounded p-3 bg-gray-800">
+                        <label class="block mb-1 text-white font-semibold">Acteur {{ $i+1 }}</label>
+                        <select name="acteurs_new[{{ $i }}]" class="w-full p-1 rounded bg-gray-700 text-white">
+                            <option value="">-- Aucun --</option>
+                            @foreach($acteurs as $acteur)
+                                <option value="{{ $acteur->id }}">{{ $acteur->nom }} {{ $acteur->prenom }}</option>
+                            @endforeach
+                        </select>
+
+                        <label class="block mt-2 mb-1 text-white font-semibold">Rôle</label>
+                        <input type="text" name="roles_new[{{ $i }}]" class="w-full p-1 rounded bg-gray-700 text-white">
+
+                        <label class="block mt-2 mb-1 text-white font-semibold">Note</label>
+                        <input type="number" name="notes_new[{{ $i }}]" step="0.1" min="0" max="5" class="w-full p-1 rounded bg-gray-700 text-white">
+                    </div>
+                @endfor
+            </div>
 
 
 
