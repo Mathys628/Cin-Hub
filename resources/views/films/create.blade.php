@@ -3,7 +3,7 @@
         <h1 class="text-3xl font-bold mb-6">Ajouter un nouveau film</h1>
 
 
-        <form action="{{ route('films.store') }}" method="POST">
+        <form action="{{ route('films.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="mb-4">
@@ -11,17 +11,17 @@
                 <input type="text" name="titre" id="titre" value="{{ old('titre') }}" class="w-full p-2 rounded bg-gray-700 text-white" required>
             </div>
 
+            <!-- Médias (URL) -->
             <div class="mb-4">
                 <label class="block text-black mb-2">URL(s) des médias</label>
+                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2" placeholder="https://exemple.com/image1.jpg">
+                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2" placeholder="https://exemple.com/image2.jpg">
+            </div>
 
-                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2"
-                       placeholder="https://exemple.com/image1.jpg">
-
-                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2"
-                       placeholder="https://exemple.com/image2.jpg">
-
-                <input type="text" name="medias[]" class="w-full p-2 rounded bg-gray-700 text-white mb-2"
-                       placeholder="https://exemple.com/affiche.png">
+            <!-- Médias (Upload fichiers) -->
+            <div class="mb-4">
+                <label class="block text-black mb-2">Ou télécharger des fichiers</label>
+                <input type="file" name="media_files[]" multiple class="w-full p-2 rounded bg-gray-700 text-white">
             </div>
 
             <div class="mb-4">

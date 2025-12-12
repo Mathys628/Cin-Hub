@@ -52,3 +52,11 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('users', UserController::class)->except(['show']);
 });
+
+use App\Http\Controllers\MediaController;
+
+Route::middleware(['auth'])->prefix('medias')->group(function () {
+    Route::post('/upload', [MediaController::class, 'upload'])->name('medias.upload');
+    Route::delete('/{id}', [MediaController::class, 'delete'])->name('medias.delete');
+});
+

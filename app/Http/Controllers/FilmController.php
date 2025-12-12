@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Gate;
 use App\Models\Film;
+use Illuminate\Support\Facades\Storage;
 
 class FilmController extends Controller
 {
@@ -65,10 +66,12 @@ class FilmController extends Controller
             'synopsis' => 'nullable|string',
             'duree' => 'required|integer|min:1',
             'note' => 'nullable|numeric|min:0|max:5',
-            'medias.*' => 'nullable|url'
+            'medias.*' => 'nullable|url',
+            'media_files.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,pdf|max:20480'
         ]);
 
         $film=Film::create($validated);
+
         if ($request->has('medias')) {
             foreach ($request->medias as $url) {
                 if ($url) {
@@ -77,6 +80,18 @@ class FilmController extends Controller
                         'type' => 'image'
                     ]);
                 }
+            }
+        }
+
+        if ($request->hasFile('media_files')) {
+            foreach ($request->file('media_files') as $file) {
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $path = $file->storeAs('public/medias', $filename); // stocke dans storage/app/public/medias
+
+                $film->medias()->create([
+                    'url' => Storage::url($path), // URL publique
+                    'type' => $file->getMimeType()
+                ]);
             }
         }
 
@@ -108,7 +123,8 @@ class FilmController extends Controller
             'synopsis' => 'nullable|string',
             'duree' => 'required|integer|min:1',
             'note' => 'nullable|numeric|min:0|max:5',
-            'medias.*' => 'nullable|url'
+            'medias.*' => 'nullable|url',
+            'media_files.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,pdf|max:20480'
         ]);
 
         $film->update($validated);
@@ -121,6 +137,18 @@ class FilmController extends Controller
                         'type' => 'image'
                     ]);
                 }
+            }
+        }
+
+        if ($request->hasFile('media_files')) {
+            foreach ($request->file('media_files') as $file) {
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $path = $file->storeAs('public/medias', $filename);
+
+                $film->medias()->create([
+                    'url' => Storage::url($path),
+                    'type' => $file->getMimeType()
+                ]);
             }
         }
 
