@@ -3,7 +3,7 @@
         <div class="bg-gray-800 text-white rounded-xl shadow-md p-6">
             <h1 class="text-2xl font-bold mb-6">Réinitialiser le mot de passe</h1>
 
-            @if(session('status'))
+            @if(session('status'))s
                 <div class="bg-green-500 text-white p-2 mb-4 rounded">
                     {{ session('status') }}
                 </div>
