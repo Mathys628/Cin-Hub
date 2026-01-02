@@ -4,29 +4,6 @@
         <div class="flex-1 bg-white text-gray-900">
             <div class="container mx-auto px-6 py-8 flex-1">
 
-                {{-- Messages de succès / erreur --}}
-                @if(session('success'))
-                    <div class="bg-green-600 text-white p-3 rounded-lg mb-6">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
-                @if(session('error'))
-                    <div class="bg-red-600 text-white p-3 rounded-lg mb-6">
-                        {{ session('error') }}
-                    </div>
-                @endif
-
-                @if ($errors->any())
-                    <div class="bg-red-700 text-white p-3 rounded-lg mb-6">
-                        <ul class="list-disc pl-4">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
                 {{-- Filtre par type --}}
                 <form action="{{ route('films.index') }}" method="GET" class="mb-6 flex items-center gap-4">
                     <label for="type" class="text-lg">Filtrer par type :</label>
