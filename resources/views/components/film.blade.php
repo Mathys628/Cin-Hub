@@ -2,19 +2,21 @@
     <div class="p-6">
 
         <div class="w-full bg-gray-800 my-4">
+            @php
+                $media = $film->medias->first();
+            @endphp
 
-            @if(\Illuminate\Support\Str::contains($film->media, 'via.placeholder.com'))
+            @if($media)
                 <img
-                    src="https://us.123rf.com/450wm/koblizeek/koblizeek2204/koblizeek220400315/185376169-aucun-symbole-de-vecteur-d-image-ic%C3%B4ne-disponible-manquante-pas-de-galerie-pour-cet-espace-r%C3%A9serv%C3%A9.jpg?ver=6"
+                    src="{{ $media->url }}"
                     alt="{{ $film->titre }}"
                     class="w-full h-auto object-contain">
             @else
                 <img
-                    src="{{ $film->media }}"
+                    src="https://us.123rf.com/450wm/koblizeek/koblizeek2204/koblizeek220400315/185376169-aucun-symbole-de-vecteur-d-image-ic%C3%B4ne-disponible-manquante-pas-de-galerie-pour-cet-espace-r%C3%A9serv%C3%A9.jpg?ver=6"
                     alt="{{ $film->titre }}"
                     class="w-full h-auto object-contain">
             @endif
-
         </div>
 
         <h2 class="text-2xl font-bold mb-2">{{ $film->titre ?? 'Titre inconnu' }}</h2>

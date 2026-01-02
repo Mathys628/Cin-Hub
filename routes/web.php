@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\FilmController;
@@ -33,20 +34,37 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password.update');
     Route::delete('/profil', [ProfilController::class, 'destroy'])->name('profil.destroy');
 
+
+    // Gestionnaires + admin
+    Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
+        Route::get('/films/create', [FilmController::class, 'create'])->name('films.create');
+        Route::post('/films', [FilmController::class, 'store'])->name('films.store');
+        Route::get('/films/{film}/edit', [FilmController::class, 'edit'])->name('films.edit');
+        Route::put('/films/{film}', [FilmController::class, 'update'])->name('films.update');
+        Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
+    });
     // Voir un film (protégé)
     Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
 });
 
-// Gestionnaires + admin
-Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
-    Route::get('/films/create', [FilmController::class, 'create'])->name('films.create');
-    Route::post('/films', [FilmController::class, 'store'])->name('films.store');
-    Route::get('/films/{film}/edit', [FilmController::class, 'edit'])->name('films.edit');
-    Route::put('/films/{film}', [FilmController::class, 'update'])->name('films.update');
-    Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
-});
+
 
 // Admin seulement
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('users', UserController::class)->except(['show']);
 });
+
+use App\Http\Controllers\MediaController;
+
+Route::middleware(['auth'])->prefix('medias')->group(function () {
+    Route::post('/upload', [MediaController::class, 'upload'])->name('medias.upload');
+    Route::delete('/{id}', [MediaController::class, 'delete'])->name('medias.delete');
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/acteurs/{acteur}', [ActeurController::class, 'show'])->name('acteurs.show');
+});
+
+
+Route::post('/films/{film}/acteurs', [FilmController::class, 'attachActeur'])
+    ->name('films.acteurs.attach');

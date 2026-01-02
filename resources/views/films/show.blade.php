@@ -1,20 +1,12 @@
 <x-layouts.app>
     <main class="container mx-auto px-6 py-8">
         <div class="max-w-4xl mx-auto bg-gray-800 text-white rounded-xl shadow-md overflow-hidden">
-            <div class="w-full bg-gray-800 my-4">
-
-                @if(\Illuminate\Support\Str::contains($film->media, 'via.placeholder.com'))
-                    <img
-                        src="https://us.123rf.com/450wm/koblizeek/koblizeek2204/koblizeek220400315/185376169-aucun-symbole-de-vecteur-d-image-ic%C3%B4ne-disponible-manquante-pas-de-galerie-pour-cet-espace-r%C3%A9serv%C3%A9.jpg?ver=6"
-                        alt="{{ $film->titre }}"
-                        class="w-full h-auto object-contain">
-                @else
-                    <img
-                        src="{{ $film->media }}"
-                        alt="{{ $film->titre }}"
-                        class="w-full h-auto object-contain">
-                @endif
-
+            <div class="w-full bg-gray-800 my-4 grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+                @forelse($film->medias as $media)
+                    <img src="{{ $media->url }}" alt="{{ $film->titre }}" class="w-full h-auto object-contain rounded">
+                @empty
+                    <img src="https://via.placeholder.com/400x600.png?text=Pas+d'image" alt="{{ $film->titre }}" class="w-full h-auto object-contain">
+                @endforelse
             </div>
 
             <div class="p-6">
@@ -53,6 +45,23 @@
                     {{-- Retour à la liste visible pour tous --}}
                     <a href="{{ route('films.index') }}" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded">Retour à la liste</a>
                 </div>
+
+                <p class="mt-4"><strong>Genres :</strong>
+                    @foreach($film->genres as $genre)
+                        <span class="inline-block bg-gray-200 text-gray-800 px-2 py-1 rounded mr-1">{{ $genre->nom }}</span>
+                    @endforeach
+                </p>
+
+                <p><strong>Acteurs :</strong></p>
+                <div class="mt-2 space-y-2">
+                    @foreach($film->acteurs as $acteur)
+                        <x-acteur-card :acteur="$acteur" :pivot="$acteur->pivot"/>
+                    @endforeach
+                </div>
+
+
+
+
             </div>
         </div>
     </main>
