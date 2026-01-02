@@ -11,9 +11,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Seeders pour films et commentaires
         $this->call(FilmSeeder::class);
         $this->call(CommentaireSeeder::class);
 
+        // Création des utilisateurs avec rôles
         $admin = User::factory()->create([
             'name' => 'Admin',
             'email' => 'admin@cinehub.test',
@@ -35,8 +37,8 @@ class DatabaseSeeder extends Seeder
             'role' => 'user',
         ]);
 
+        // Si tu veux ajouter des commentaires par défaut (optionnel)
         $films = Film::all();
-
         foreach ($films as $film) {
             Commentaire::create([
                 'titre'   => 'Avis sur ' . $film->titre,
