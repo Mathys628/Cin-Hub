@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Commentaire;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class CommentaireController extends Controller
 {
