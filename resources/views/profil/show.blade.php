@@ -85,6 +85,54 @@
 
                 </div>
             </div>
+            <h2 class="text-xl font-bold mt-8">Mes commentaires</h2>
+
+            @forelse($commentaires as $commentaire)
+                <div class="bg-gray-800 text-white p-4 rounded mt-4">
+                    <p class="font-semibold">
+                        Film :
+                        <a href="{{ route('films.show', $commentaire->film_id) }}" class="underline">
+                            {{ $commentaire->film->titre }}
+                        </a>
+                    </p>
+
+                    <p>{{ $commentaire->contenu }}</p>
+                    <p>Note : {{ $commentaire->note ?? '—' }}/5</p>
+
+                    <p class="mt-1">
+                        Statut :
+                        <span class="
+            {{ $commentaire->statut === 'valide' ? 'text-green-400' : '' }}
+            {{ $commentaire->statut === 'en_attente' ? 'text-yellow-400' : '' }}
+            {{ $commentaire->statut === 'refuse' ? 'text-red-400' : '' }}
+        ">
+            {{ $commentaire->statut }}
+        </span>
+                    </p>
+
+                    {{-- MODIFIER / SUPPRIMER si en attente --}}
+                    @if($commentaire->statut === 'en_attente')
+                        <form method="POST" action="{{ route('commentaires.update', $commentaire) }}" class="mt-3">
+                            @csrf
+                            @method('PATCH')
+                            <textarea name="contenu" class="w-full text-black">{{ $commentaire->contenu }}</textarea>
+                            <input type="number" name="note" min="0" max="5"
+                                   value="{{ $commentaire->note }}"
+                                   class="mt-1 text-black">
+                            <button class="bg-blue-500 px-3 py-1 mt-2 rounded">Modifier</button>
+                        </form>
+
+                        <form method="POST" action="{{ route('commentaires.delete', $commentaire) }}" class="mt-2">
+                            @csrf
+                            @method('DELETE')
+                            <button class="text-red-400">Supprimer</button>
+                        </form>
+                    @endif
+                </div>
+            @empty
+                <p class="mt-4">Aucun commentaire.</p>
+            @endforelse
+
 
             {{-- Zone dangereuse --}}
             <div class="mt-6 bg-red-50 border border-red-200 rounded-lg p-6">

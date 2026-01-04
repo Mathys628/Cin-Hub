@@ -5,31 +5,33 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
     /**
-     * Handle an incoming request.
+     * Vérifie que l'utilisateur a l'un des rôles requis.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
-     * @param  string  $roles  Liste de rôles séparés par des virgules
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @param  \Closure  $next
+     * @param  string  $roles  Liste de rôles séparés par virgule
+     * @return mixed
      */
-    public function handle(Request $request, Closure $next, string $roles): Response
+    public function handle(Request $request, Closure $next, $roles)
     {
-        if (!Auth::check()) {
-            // L'utilisateur n'est pas connecté
-            return redirect()->route('login')->with('error', 'Vous devez être connecté pour accéder à cette page.');
+        $user = Auth::user();
+
+        if (!$user) {
+            // Pas connecté : redirection vers login
+            return redirect()->route('login')->with('error', 'Vous devez vous connecter.');
         }
 
-        $user = Auth::user();
-        $rolesArray = explode(',', $roles);
+        // Sépare les rôles en tableau
+        $rolesArray = array_map('trim', explode(',', $roles));
 
-        // Vérifie que l'utilisateur a un des rôles autorisés ou est admin
-        if (!$user->hasAnyRole($rolesArray)) {
-            return redirect()->route('home')->with('error', 'Vous n\'avez pas les permissions nécessaires pour accéder à cette page.');
+        // Vérifie si l'utilisateur a l'un des rôles
+        if (!in_array($user->role, $rolesArray)) {
+            return redirect()->route('home')
+                ->with('error', 'Vous n\'avez pas les permissions nécessaires pour accéder à cette page.');
         }
 
         return $next($request);

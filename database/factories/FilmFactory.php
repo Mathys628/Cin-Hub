@@ -22,7 +22,6 @@ class FilmFactory extends Factory
             'synopsis' => $this->faker->paragraph(),
             'duree' => $this->faker->numberBetween(40,180),
             'note' => $this->faker->randomFloat( 1, 0,5),
-            'media' => $this->faker->imageUrl(300, 450, 'movie', true),
 
         ];
     }

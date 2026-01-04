@@ -15,6 +15,9 @@ class AuthServiceProvider extends ServiceProvider
     {
         //
     }
+    protected $policies = [
+        \App\Models\Media::class => \App\Policies\FilmPolicy::class,
+    ];
 
     /**
      * Bootstrap services.
@@ -29,4 +32,5 @@ class AuthServiceProvider extends ServiceProvider
             return null;
         });
     }
+
 }

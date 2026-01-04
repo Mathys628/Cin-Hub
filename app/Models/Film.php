@@ -19,13 +19,31 @@ class Film extends Model
         'date_sortie',
         'synopsis',
         'duree',
-        'note',
-        'media'
+        'note'
     ];
 
     public function commentaires(): HasMany
     {
         return $this->hasMany(Commentaire::class);
     }
+
+
+    public function medias()
+    {
+        return $this->hasMany(Media::class);
+    }
+
+    public function genres()
+    {
+        return $this->belongsToMany(Genre::class, 'film_genre');
+    }
+
+    public function acteurs()
+    {
+        return $this->belongsToMany(Acteur::class, 'participe')
+            ->withPivot(['role', 'note'])
+            ->withTimestamps();
+    }
+
 
 }
