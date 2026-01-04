@@ -58,6 +58,31 @@
                         <x-acteur-card :acteur="$acteur" :pivot="$acteur->pivot"/>
                     @endforeach
                 </div>
+                <h2 class="text-xl font-bold mt-8">Commentaires</h2>
+
+                @auth
+                    <form method="POST" action="{{ route('commentaires.store') }}" class="mt-4">
+                        @csrf
+                        <input type="hidden" name="film_id" value="{{ $film->id }}">
+                        <textarea name="contenu" required class="w-full p-2 text-black"></textarea>
+                        <input type="number" name="note" min="0" max="5" class="mt-2 text-black">
+                        <button class="bg-blue-500 px-4 py-2 mt-2">Envoyer</button>
+                    </form>
+                @endauth
+                @foreach($film->commentaires->where('statut','valide') as $commentaire)
+                    <div class="bg-gray-700 p-3 rounded mt-3">
+                        <p class="font-semibold">{{ $commentaire->user->name }}</p>
+                        <p>{{ $commentaire->contenu }}</p>
+                        <small>Note : {{ $commentaire->note }}/5</small>
+
+                        @if(auth()->check() && auth()->user()->role === 'admin')
+                            <form method="POST" action="{{ route('commentaires.delete',$commentaire) }}">
+                                @csrf @method('DELETE')
+                                <button class="text-red-400">Supprimer</button>
+                            </form>
+                        @endif
+                    </div>
+                @endforeach
 
 
 
