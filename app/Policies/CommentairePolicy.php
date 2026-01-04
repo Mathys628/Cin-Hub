@@ -23,4 +23,10 @@ class CommentairePolicy
         return $user->role === 'admin'
             || $user->id === $commentaire->user_id;
     }
+    public function update(User $user, Commentaire $commentaire)
+    {
+        return $user->id === $commentaire->user_id
+            && $commentaire->statut === 'en_attente';
+    }
+
 }

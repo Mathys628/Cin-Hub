@@ -46,4 +46,21 @@ class CommentaireController extends Controller
 
         return back()->with('success', 'Commentaire supprimé');
     }
+    public function update(Request $request, Commentaire $commentaire)
+    {
+        Gate::authorize('update', $commentaire);
+
+        $request->validate([
+            'contenu' => 'required|string',
+            'note' => 'nullable|integer|min:0|max:5',
+        ]);
+
+        $commentaire->update([
+            'contenu' => $request->contenu,
+            'note' => $request->note,
+        ]);
+
+        return back()->with('success', 'Commentaire modifié');
+    }
+
 }
