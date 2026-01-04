@@ -11,14 +11,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([FilmSeeder::class,
-            MediaSeeder::class,
-            CommentaireSeeder::class,
-            GenreSeeder::class,
-            ActeurSeeder::class,
-            FilmGenreSeeder::class,
-            ParticipeSeeder::class,
-        ]);
+
 
         $admin = User::factory()->create([
             'name' => 'Admin',
@@ -41,17 +34,15 @@ class DatabaseSeeder extends Seeder
             'role' => 'user',
         ]);
 
-        $films = Film::all();
+        $this->call([FilmSeeder::class,
+            MediaSeeder::class,
+            GenreSeeder::class,
+            ActeurSeeder::class,
+            FilmGenreSeeder::class,
+            ParticipeSeeder::class,
+            CommentaireSeeder::class
+        ]);
 
-        foreach ($films as $film) {
-            Commentaire::create([
-                'titre'   => 'Avis sur ' . $film->titre,
-                'content' => 'Super film !',
-                'note'    => 4.5,
-                'statut'  => 'validé',
-                'user_id' => $user->id,
-                'film_id' => $film->id,
-            ]);
-        }
+
     }
 }

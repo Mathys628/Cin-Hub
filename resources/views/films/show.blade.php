@@ -58,18 +58,37 @@
                         <x-acteur-card :acteur="$acteur" :pivot="$acteur->pivot"/>
                     @endforeach
                 </div>
-                <h2 class="text-xl font-bold mt-8">Commentaires</h2>
+                <h2 class="text-xl font-bold mt-8">Laisser un commentaire</h2>
 
                 @auth
-                    <form method="POST" action="{{ route('commentaires.store') }}" class="mt-4">
+                    <form method="POST" action="{{ route('commentaires.store') }}" class="bg-gray-700 p-4 rounded space-y-3">
                         @csrf
                         <input type="hidden" name="film_id" value="{{ $film->id }}">
-                        <textarea name="contenu" required class="w-full p-2 text-black"></textarea>
-                        <input type="number" name="note" min="0" max="5" class="mt-2 text-black">
-                        <button class="bg-blue-500 px-4 py-2 mt-2">Envoyer</button>
+
+                        <textarea
+                            name="contenu"
+                            required
+                            class="w-full p-2 rounded border border-gray-400 focus:border-blue-500 focus:ring focus:ring-blue-300 text-white"
+                            placeholder="Votre commentaire...">
+                        </textarea>
+
+                        <div class="flex items-center gap-2">
+                            <label for="note" class="text-white">Note :</label>
+                            <input
+                                type="number"
+                                name="note"
+                                min="0" max="5"
+                                class="w-20 p-1 rounded border border-gray-400 focus:border-blue-500 focus:ring focus:ring-blue-300 text-black">
+                            <button class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded">Envoyer</button>
+                        </div>
                     </form>
+
+                @else
+                    <p class="mt-2 text-gray-300">Connectez-vous pour laisser un commentaire.</p>
                 @endauth
-                @foreach($film->commentaires->where('statut','valide') as $commentaire)
+
+                <h2 class="text-xl font-bold mt-8 mb-2">Commentaires</h2>
+            @foreach($film->commentaires->where('statut','valide') as $commentaire)
                     <div class="bg-gray-700 p-3 rounded mt-3">
                         <p class="font-semibold">{{ $commentaire->user->name }}</p>
                         <p>{{ $commentaire->contenu }}</p>
@@ -83,6 +102,27 @@
                         @endif
                     </div>
                 @endforeach
+
+                @auth
+                    @if(auth()->user()->role === 'admin')
+                        <h2 class="text-xl font-bold mt-8 mb-2">Commentaires en attente</h2>
+                        @forelse($film->commentaires->where('statut','en_attente') as $commentaire)
+                            <div class="bg-yellow-700 p-3 rounded mt-3 flex justify-between items-start">
+                                <div>
+                                    <p class="font-semibold">{{ $commentaire->user->name }}</p>
+                                    <p>{{ $commentaire->contenu }}</p>
+                                    <small>Note : {{ $commentaire->note }}/5</small>
+                                </div>
+                                <form method="POST" action="{{ route('commentaires.validate', $commentaire) }}">
+                                    @csrf
+                                    <button class="bg-green-500 hover:bg-green-600 px-3 py-1 rounded">Valider</button>
+                                </form>
+                            </div>
+                        @empty
+                            <p class="text-gray-300 mt-2">Aucun commentaire en attente.</p>
+                        @endforelse
+                    @endif
+                @endauth
 
 
 

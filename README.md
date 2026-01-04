@@ -32,4 +32,7 @@ L'application est ensuite accessible à l'adresse [http://localhost:8000](http:/
 ##Liens des Tags   
 [Tags 1](https://gitlab.univ-artois.fr/romain_delelis1/projet-cinehub/-/tags/Jalon1)   
 [Tags 2](https://gitlab.univ-artois.fr/romain_delelis1/projet-cinehub/-/tags/Jalon2)   
-[Tags 3](https://gitlab.univ-artois.fr/romain_delelis1/projet-cinehub/-/tags/Jalon3)
+[Tags 3](https://gitlab.univ-artois.fr/romain_delelis1/projet-cinehub/-/tags/Jalon3)     
+[Tags 4](https://gitlab.univ-artois.fr/romain_delelis1/projet-cinehub/-/tags/Jalon4)   
+[Tags 5](https://gitlab.univ-artois.fr/romain_delelis1/projet-cinehub/-/tags/Jalon5)
+

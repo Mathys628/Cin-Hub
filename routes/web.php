@@ -17,6 +17,14 @@ Route::view('/presentation', 'presentation')->name('presentation');
 // Films publics
 Route::get('/films', [FilmController::class, 'index'])->name('films.index');
 
+// Gestionnaires + admin
+Route::middleware(['auth','role:gestionnaire,admin'])->group(function () {
+    Route::get('/films/create', [FilmController::class, 'create'])->name('films.create');
+    Route::post('/films', [FilmController::class, 'store'])->name('films.store');
+    Route::get('/films/{film}/edit', [FilmController::class, 'edit'])->name('films.edit');
+    Route::put('/films/{film}', [FilmController::class, 'update'])->name('films.update');
+    Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
+});
 // Mot de passe (invités)
 Route::middleware('guest')->group(function () {
     Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
@@ -36,14 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profil', [ProfilController::class, 'destroy'])->name('profil.destroy');
 
 
-    // Gestionnaires + admin
-    Route::middleware(['auth', 'role:gestionnaire,admin'])->group(function () {
-        Route::get('/films/create', [FilmController::class, 'create'])->name('films.create');
-        Route::post('/films', [FilmController::class, 'store'])->name('films.store');
-        Route::get('/films/{film}/edit', [FilmController::class, 'edit'])->name('films.edit');
-        Route::put('/films/{film}', [FilmController::class, 'update'])->name('films.update');
-        Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
-    });
+
     // Voir un film (protégé)
     Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
 });
