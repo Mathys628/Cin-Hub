@@ -125,6 +125,69 @@
 
             <button type="submit" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded">Mettre à jour</button>
         </form>
+        {{-- Upload de média --}}
+        <div class="mt-8 bg-gray-900 p-6 rounded-lg">
+            <h2 class="text-xl font-semibold mb-4 text-white">Ajouter un média</h2>
+
+            @if(session('success'))
+                <div class="mb-4 text-green-500">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            <form action="{{ route('medias.upload') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+
+                <input type="hidden" name="film_id" value="{{ $film->id }}">
+
+                <div class="mb-4">
+                    <label class="block text-white mb-2">Fichier</label>
+                    <input type="file" name="file" required
+                           class="w-full text-white bg-gray-800 p-2 rounded">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-white mb-2">Description</label>
+                    <textarea name="description"
+                              class="w-full bg-gray-800 text-white p-2 rounded"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded">
+                    Ajouter le média
+                </button>
+            </form>
+        </div>
+        @if($film->medias->count())
+            <div class="mt-6">
+                <h3 class="text-lg text-white mb-3">Médias existants</h3>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    @foreach($film->medias as $media)
+                        @php
+                            $src = Str::startsWith($media->url, ['http://', 'https://'])
+                                ? $media->url
+                                : Storage::url($media->url);
+                        @endphp
+
+                        <div class="bg-gray-800 p-3 rounded">
+                            @if(Str::startsWith($media->type, 'image'))
+                                <img src="{{ $src }}" class="rounded mb-2">
+                            @endif
+
+                            <form method="POST" action="{{ route('medias.delete', $media->id) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button class="text-red-400 hover:text-red-600 text-sm">
+                                    Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
     </main>
 </x-layouts.app>
 

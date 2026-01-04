@@ -9,20 +9,18 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
         Schema::table('films', function (Blueprint $table) {
             $table->dropColumn('media');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
+    public function down()
     {
         Schema::table('films', function (Blueprint $table) {
             $table->string('media')->nullable();
         });
     }
+
 };

@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\CommentaireController;
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\UserController;
@@ -68,3 +69,11 @@ Route::middleware(['auth'])->group(function () {
 
 Route::post('/films/{film}/acteurs', [FilmController::class, 'attachActeur'])
     ->name('films.acteurs.attach');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/commentaires', [CommentaireController::class, 'store'])->name('commentaires.store');
+    Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])->name('commentaires.delete');
+    Route::post('/commentaires/{commentaire}/valider', [CommentaireController::class, 'validateCommentaire'])
+        ->middleware('role:admin')
+        ->name('commentaires.validate');
+});
