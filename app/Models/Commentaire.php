@@ -13,13 +13,13 @@ class Commentaire extends Model
     protected $table = 'commentaires';
 
     protected $fillable = [
-        'titre',
-        'content',
-        'statut',
+        'contenu',
         'note',
+        'statut',
         'user_id',
         'film_id',
     ];
+
 
     /**
      * Le film associé à ce commentaire.
