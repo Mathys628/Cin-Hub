@@ -77,3 +77,7 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin')
         ->name('commentaires.validate');
 });
+Route::middleware('auth')->group(function () {
+    Route::patch('/commentaires/{commentaire}', [CommentaireController::class, 'update'])
+        ->name('commentaires.update');
+});
